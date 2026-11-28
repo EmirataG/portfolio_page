@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en" class="photos">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warble · Emir Ahmed</title>
+    <script>
+      // Set the theme before first paint so the page never flashes the wrong mode.
+      try {
+        if (localStorage.getItem('lamp') === 'off') document.documentElement.dataset.lamp = 'off'
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="masthead">
+        <div class="name">
+          <h1><a href="../">Emir Ahmed</a></h1>
+          <p>CS &amp; EE @ Yale</p>
+        </div>
+        <nav aria-label="Site">
+          <a href="../">Home</a>
+          <a href="./">Blog</a>
+          <a href="faking-art.html">Faking Art</a>
+          <a href="pec-synth.html">Pec Synth</a>
+          <a href="gravity-pulls.html">Gravity Pulls</a>
+          <a href="warble.html">Warble</a>
+        </nav>
+      </div>
+      <div class="fixture">
+        <img class="lamp photo" src="/photos/lamp.png" alt="" width="56" height="44" />
+        <svg class="lamp drawing" viewBox="0 30 60 80" width="60" height="80" aria-hidden="true">
+          <line x1="30" y1="30" x2="30" y2="60" />
+          <rect x="26" y="60" width="8" height="6" />
+          <path d="M22 66 L38 66 L52 90 L8 90 Z" />
+          <path d="M23 90 A7 7 0 0 0 37 90" />
+          <g class="rays">
+            <line x1="30" y1="101" x2="30" y2="108" />
+            <line x1="21" y1="99" x2="16" y2="105" />
+            <line x1="39" y1="99" x2="44" y2="105" />
+          </g>
+        </svg>
+      </div>
+      <button id="switch" type="button" role="switch" aria-checked="true" aria-label="Lamp">
+        <img class="photo on" src="/photos/switch-on.png" alt="" width="30" height="45" />
+        <img class="photo off" src="/photos/switch-off.png" alt="" width="30" height="45" />
+        <svg class="drawing" viewBox="0 0 28 44" width="28" height="44" aria-hidden="true">
+          <polygon class="lever" points="21,18 21,26 4,24 4,20" />
+          <rect x="20" y="2" width="5" height="40" />
+        </svg>
+      </button>
+    </header>
+
+    <a class="printer" href="../resume.pdf" download="Emir Ahmed - Resume.pdf" aria-label="Download resume (PDF)" title="Download resume (PDF)">
+      <img class="photo" src="/photos/printer.png" alt="" width="72" height="44" />
+      <svg class="drawing" viewBox="0 0 32 24" width="32" height="24" aria-hidden="true">
+        <path class="sheet" d="M10 9 V2 H22 V9" />
+        <rect x="3" y="9" width="26" height="14" rx="1.5" />
+        <line x1="8" y1="18" x2="24" y2="18" />
+        <line x1="24" y1="13" x2="25" y2="13" />
+      </svg>
+    </a>
+
+    <main class="post">
+      <h2>Warble</h2>
+      <p class="meta">Filippo Fonseca and Emir Ahmed · CPSC 3340, Module 4 · November 2026</p>
+      <p><em>Life is better when you sonify it!</em></p>
+
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/ykI42xU0CtA"
+        title="Warble demo"
+        loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+
+      <h3>Introduction and inspiration</h3>
+      <p>When we (Filippo and Emir) moved into Yale's Welch Hall on Old Campus two years ago (wow, we are getting old!), there was a particularly large tree outside of our suite window. Every morning, without fail, a flock of small birds would perch themselves on the branches and make themselves heard. While this was not especially welcome after late nights of studying, we vividly remember having a discussion in our common room about how beautiful it is that birds can not only fly, but they can sonify (in what is an objectively beautiful way to most) their feelings and, by extension, others' days as well.</p>
+      <p>When we spontaneously came up with the idea for this project after pivoting from the piano-playing robotic hand we proposed during the class brainstorming session, we did some research into exactly <em>when</em> and <em>how</em> our avian friends output a tune.</p>
+      <p>It turns out birds sing for a lot of practical reasons. In some species, the males mostly sing to attract females to mate. Additionally, calls can be changed to fight off and intimidate rivals away from a claimed tree, for example.</p>
+      <p>Something that came up in our search was the fact that songbirds are not born knowing how to sing! Much like a human infant learning to speak, they rely on their parents and faster-learning siblings to develop the skill that allows them to interface with the world. What a beautiful thing! We personally love learning and have really tried to embrace the concept of a lifelong learner in our day-to-day lives (Filippo has learned Bulgarian, which is Emir's native language, and Emir is learning Italian, Filippo's mother language). Thus, we were quite curious if we could incorporate this idea that anything can be learned with both the beautiful sonification of life that songbirds are able to output and a kinetic sculpture. :)</p>
+      <p>We're quite happy with the result and have, over the past week or so, provided the CEID with a constant stream of background music played on our custom radial xylophone that is played by the chicks of our Mama Bird. The entire system is fed by a hidden microphone and is able to output both preset songs and also echo the sounds of the room after set intervals. Additionally (and this is our favorite feature), anyone around the sculpture is able to get close to it, say "sing for me", hum a tune, and the chicks underneath Mama Bird will output a nearly identical-sounding sound stream back to you!</p>
+      <h3>Thought process</h3>
+      <p>As mentioned previously, during our class brainstorming session, we initially conceived of an idea that involved a two-motor system where one motor would control a linear actuator for traversal up and down a piano keyboard, and another motor would control an end effector that would be able to strike keys and generate sound.</p>
+      <p>While this was certainly interesting, Dr. Petersen pointed out the fact that there would be significant (and inconsistent) lag due to the distance between keys (especially ones that are far away, making it hard to stay on-beat for any song you would wish to play with this system). Furthermore, we thought that this form factor was quite restrictive, as you are limited to not only using a pre-built piano's rectangular (and flat) design, but it's difficult to incorporate a truly sculpture-like housing or creative elements with this design.</p>
+      <p>Thus, we eventually settled on attempting a radial design instead. Not only could we, through some clever engineering of key placement (they are not all the same size) ensure every key is being hit at the optimal place with an end effector whose radial distance from the "origin" is constant throughout (allowing us to remove the need for a linear actuator as part of the base mechanism), but the more compact nature of the design lent itself to a fantastic creative outlet (which we believe we took full advantage of).</p>
+      <figure>
+              <img src="/blog/warble/prototyping-photo.jpg" alt="Early sketches of the radial layout" loading="lazy" />
+              <figcaption>Early sketches for the custom  radial layout</figcaption>
+            </figure>
+
+      <h3>The system</h3>
+      <figure>
+              <img src="/blog/warble/warble-system.jpg" alt="warble system diagram" loading="lazy" />
+            </figure>
+
+      <figure>
+              <img src="/blog/warble/instrument.jpg" alt="warble: Mama Bird in her ring of keys" loading="lazy" />
+              <figcaption>Mama Bird in her ring of keys + the fabric skirt hiding the CMEM</figcaption>
+            </figure>
+
+      <p>Hence, we present <code>warble</code>, a kinetic sculpture meant to sonify the room and bring joy into people's day through motion and music.</p>
+      <p>Within our sculpture one can find:</p>
+      <ul>
+      <li>
+      <p><strong>Mama Bird</strong>: A large, laser-cut wooden bird composed entirely of rectangular pieces. We are proud of the interlocking design and simplicity of the constituent pieces, which come together to form a system with what are, in our opinion, cleverly-placed features like several holes for sound absorption by the embedded microphone inside Mama Bird and also easy access to labeled power ports and the hiding of less-visually appealing elements (like motors) underneath. Due to the system's vertical layout, cable management was done throughout several purposely-placed openings within the floor of what is a three-level enclosure (see CAD section for more details).</p>
+      </li>
+      <li>
+      <p><strong>The brain:</strong> Mama Bird contains a Raspberry Pi 5, a USB-A microphone attachment, an ESP32-S3 from Espressif, and power/ground connections through basic electronic components like screw terminals and barrel jack connectors. These electronics allow us to turn a hum into notes algorithmically within the Raspberry Pi, send them to an ESP32-S3 over USB, and time every strike accordingly based on what <em>mode</em> we are on.</p>
+      </li>
+      <li><strong>The chicks (our instrument)</strong>: composed of a laser-cut base plate with 27 chromatic keys (G5 to A7) in a circle, which we obtained from a xylophone set we dismantled (and I mean absolutely dismantled!). Sound is produced by two arms operated by two base servo motors held in the 3D-printed and self-designed Central Motor Enclosure Module (CMEM), which sits at the origin of the base plate and is hidden within the "nest" of Mama Bird. There are two mallets at the ends of each arm that are connected by custom, 3D-printed attachment modules and serve the role of striking keys (they are each controlled by a servo motor placed on each arm within a press-fitted slot).</li>
+      </ul>
+      <h4>System states and interaction</h4>
+      <p>In terms of function, <code>warble</code> operates as follows:</p>
+      <ul>
+      <li>When powered on, Mama Bird begins in an idle / default mode of purely listening to the room around her for a set, pre-defined interval of time X (right now, that period is about X = 2 minutes). Every X minutes, Mama Bird's onboard brain will sonify the last Y seconds of sound it recorded (15 seconds by default; can be tuned) by converting the waveform into a stream of notes, which will then be played back to the room in the same Y seconds. The reason we chose this X and Y configuration was mainly to avoid saturating the system and overwhelming the listener (we believe harmony in all aspects is a key part of appreciating art, and if we can engineer the flow itself to contribute to this, we will and should).</li>
+      <li>
+      <p>This flow contributes to the "unseen element" of the kinetic sculpture</p>
+      </li>
+      <li>
+      <p>Our favorite mode (by far!) is "hum" mode: if Mama Bird hears the words "sing for me" through its onboard microphone, it will enter <em>hum</em> mode. This state comprises of listening for sound input after the wake-word (presumably, someone humming a tune to the bird) until the sound it hears is back to a calibrated room baseline. It will then proceed to play back the exact tune to the room on its xylophone keys (thanks to our concoction of open-source music decoding algorithms, it does so surprisingly fast and accurately!).</p>
+      </li>
+      <li>We feel like this adds a lot of character to the piece</li>
+      </ul>
+      <h4>Equipment and hardware</h4>
+      <ul>
+      <li><strong>Brain:</strong> Raspberry Pi 5 (4 GB), USB microphone ("USB PnP Sound Device" from Amazon)</li>
+      <li><strong>Controller:</strong> ESP32-S3 DevKit (CP2102N USB bridge)</li>
+      <li><strong>Motion:</strong> 4× MG90S servos (2 bases, 2 mallet arms), one external 5 V supply</li>
+      <li><strong>Instrument:</strong> 27 xylophone keys, G5 to A7 (we dismantled a standard xylophone from Amazon and engineered this custom version ourselves that ensured each key was being hit at its proper point every time by a lever arm with a constant radius with respect to the origin - this was surprisingly difficult and required a lot of trigonometry, as each key was of a different length. Furthermore, even if the keys were struck with the appropriate force by our robotic mallets, there was absolutely no guarantee sound would be produced. Xylophones rely on a void underneath the keys for resonance. Initially, we'd wanted to make two concentric rings (one of a larger diameter than the other) to provide this hollow space and produce better sound, but we found a combination of foam pads and proper placement guided by laser-cut engravings for mounting screws was successful in producing adequate sound output!)</li>
+      <li><strong>Enclosure:</strong> we used birch plywood (1/4 in and 1/2 in), wood glue, M3 hardware, a DC jack, USB-C pass-through, and several wires routed through purposely-placed vertical cable paths spanning the three levels of Mama Bird (down to the chicks on the base platform/nest).</li>
+      </ul>
+      <h4>Circuit</h4>
+      <figure>
+              <img src="/blog/warble/warble-circuit.jpg" alt="warble circuit diagram" loading="lazy" />
+            </figure>
+
+      <table>
+      <thead>
+      <tr>
+      <th>Servo</th>
+      <th>Side</th>
+      <th>Keys</th>
+      <th>ESP32-S3</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Base (aims)</td>
+      <td>Side 1</td>
+      <td>13, G5 to G6</td>
+      <td>GPIO 7</td>
+      </tr>
+      <tr>
+      <td>Arm (strikes)</td>
+      <td>Side 1</td>
+      <td></td>
+      <td>GPIO 4</td>
+      </tr>
+      <tr>
+      <td>Base (aims)</td>
+      <td>Side 2</td>
+      <td>14, G#6 to A7</td>
+      <td>GPIO 6</td>
+      </tr>
+      <tr>
+      <td>Arm (strikes)</td>
+      <td>Side 2</td>
+      <td></td>
+      <td>GPIO 5</td>
+      </tr>
+      <tr>
+      <td>All servos</td>
+      <td></td>
+      <td></td>
+      <td>external 5 V, GND shared with the ESP32</td>
+      </tr>
+      </tbody>
+      </table>
+      <h3>The instrument: a custom-built radial xylophone</h3>
+      <ul>
+      <li>
+      <p>As mentioned previously, the base platform under Mama Bird features two base servos on the CMEM (one per arm). Each base servo spends a centred 130° of its travel on its keys:</p>
+      </li>
+      <li>
+      <p>Key centres all sit on one circle (194.38 mm from the middle)</p>
+      </li>
+      <li>Mallets: the arm servo on each arm drops 30° (90° up neutral position, 60° down), it holds a strike for 70 ms, and then lifts back up!</li>
+      <li>We used what we call "pre-aiming" for simultaneous two-arm playing: while one arm is striking a key on one side, the side on the other will already be swinging to the other side (this is how we can keep a decent tempo on faster pieces)</li>
+      <li>We can also perform a Glissando, by the way! The system can hold the mallets down in the down position and swing the arms through their entire radial motion across each side via the bases</li>
+      </ul>
+      <table>
+      <thead>
+      <tr>
+      <th>Side</th>
+      <th>Keys</th>
+      <th>Notes</th>
+      <th>Spacing</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>Side 1</td>
+      <td>13</td>
+      <td>G5 to G6</td>
+      <td>10.0° apart</td>
+      </tr>
+      <tr>
+      <td>Side 2</td>
+      <td>14</td>
+      <td>G#6 to A7</td>
+      <td>9.29° apart</td>
+      </tr>
+      </tbody>
+      </table>
+      <figure>
+              <img src="/blog/warble/chicks.jpg" alt="The chicks, a mallet and the keys under Mama Bird's skirt" loading="lazy" />
+              <figcaption>Under Mama Bird: the chicks, a mallet, and the keys</figcaption>
+            </figure>
+
+      <figure>
+              <img src="/blog/warble/arms.gif" alt="The keys from above while warble plays" loading="lazy" />
+            </figure>
+
+      <h3>CAD: Mama Bird / enclosure / sculpture</h3>
+      <p>We designed Mama Bird in CAD (using Onshape). We take great pride in our design, as it's quite modular and composed of what are inherently simple functional units. Mostly, these comprise rectangular side panels as walls and circular members for flooring.</p>
+      <p>A more detailed breakdown:</p>
+      <ul>
+      <li>We incorporated finger joints with large teeth in order to provide enough surface area to attach panels without the need for wood glue (even though we did use it for even more stability).</li>
+      <li>Everything one can see on the design is there intentionally: For instance, the head of Mama Bird can be removed through two finger-pull slots for any hardware adjustments/maintenance that may need to be performed (it's the one part that isn't glued). Additionally:</li>
+      <li>We included two spaced wire holes in each floor level so the electronics can sit on either side of the second floor</li>
+      <li>We added an engraved face to add to the aesthetics of the piece, a four-layer stacked beak, a comb that doubles as the lid handle, wings, and feet</li>
+      <li>There is a barrel jack port, USB-C slot, and a spare port on the back wall that can be used during operation (hidden from view when seeing the sculpture head-on)</li>
+      </ul>
+      <p>P.S. Our names are engraved on the head floor (which is only visible with the head off)</p>
+      <figure class="pair">
+              <img src="/blog/warble/render-iso.jpg" alt="Mama Bird CAD model" loading="lazy" />
+              <img src="/blog/warble/render-exploded.jpg" alt="Exploded view of the CAD model" loading="lazy" />
+              <figcaption>The entire model + an exploded view.</figcaption>
+            </figure>
+
+      <figure>
+              <img src="/blog/warble/concept-pieces.jpg" alt="Every piece of the bird, at the same scale" loading="lazy" />
+              <figcaption>Portions of Mama Bird (to scale wrt each other)</figcaption>
+            </figure>
+
+      <figure>
+              <img src="/blog/warble/cut-sheets.jpg" alt="The three sheets sent to the laser cutter" loading="lazy" />
+              <figcaption>SVGs used for laser cutting</figcaption>
+            </figure>
+
+      <table>
+      <thead>
+      <tr>
+      <th>Board</th>
+      <th>Cut file</th>
+      <th>Parts</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>1/4 in birch, 24 × 24 in</td>
+      <td><code>cad/bird/sheets/ply_6.35_1.svg</code></td>
+      <td>platform, roof, body front and back, head lid, 2 spacer feet, left wing, speaker ring, beak layers 3 and 4 (11 pieces)</td>
+      </tr>
+      <tr>
+      <td>1/4 in birch, 12 × 24 in</td>
+      <td><code>cad/bird/sheets/ply_6.35_2.svg</code></td>
+      <td>body sides, head front, back and sides, right wing, comb, beak layers 1 and 2 (10 pieces)</td>
+      </tr>
+      <tr>
+      <td>1/2 in birch, 12 × 12 in</td>
+      <td><code>cad/bird/sheets/ply_12.70_1.svg</code></td>
+      <td>2 spacers</td>
+      </tr>
+      </tbody>
+      </table>
+      <figure>
+              <img src="/blog/warble/assembly.jpg" alt="Dry-fitting the head and body" loading="lazy" />
+              <figcaption>Dry-fitting the head and body</figcaption>
+            </figure>
+
+      <figure>
+              <img src="/blog/warble/bird-face.jpg" alt="The engraved face and the speaker grille" loading="lazy" />
+              <figcaption>The engraved face and stacked beak · the speaker grille and feet</figcaption>
+            </figure>
+
+      <figure>
+              <img src="/blog/warble/ports.jpg" alt="The engraved ports on the back" loading="lazy" />
+              <figcaption>The labelled ports on the back · plugged in</figcaption>
+            </figure>
+
+      <h3>Teaching Mama Bird to listen</h3>
+      <ul>
+      <li>The whole chain is plain numpy (no machine learning was needed)</li>
+      <li><strong>Hearing pitch:</strong> we used the YIN method (see Resources) every 10 ms</li>
+      <li><strong>Pitch line to notes:</strong> keep only loud, steady sound; split it into phrases wherever the voice stops; find the "staircase" of held pitches that follows the voice while changing level as rarely as possible; split repeated notes where the loudness dips; and fold slides and scoops into the note they lead to</li>
+      <li><strong>Notes to keys:</strong> a slowly drifting transposition that fits the whole tune onto the 27 keys at once</li>
+      <li>Emir's improvements to the note finder (which included brief voice dropouts for noise cleanup, edge smoothing, keeping short standalone notes, etc.) were quite needed in the final stretch and really strengthened the quality of the sound we were able to output.</li>
+      </ul>
+      <figure>
+              <img src="/blog/warble/hum-to-notes.jpg" alt="A real hum: pitch every 10 ms, the notes found, and the keys they map to" loading="lazy" />
+              <figcaption>A real hum recording (a B-flat arpeggio): this shows the pitch every 10 ms, the notes it found, and the key each one plays</figcaption>
+            </figure>
+
+      <h3>Testing and manual play</h3>
+      <p>We wrote a program within <code>bird.py</code> that allows one to type a plethora of different commands. This helped us tremendously during development (we cannot express just how many times we needed to isolate a part of the system, make a tweak, and re-test, all of which was rendered incredibly simple through having taken the time to make this program).</p>
+      <table>
+      <thead>
+      <tr>
+      <th>Type</th>
+      <th>Function</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td><code>mary</code>, <code>twinkle</code>, <code>hotcrossbuns</code>, <code>ode</code></td>
+      <td>play a melody (<code>ode</code> uses both sides at once)</td>
+      </tr>
+      <tr>
+      <td><code>A7</code>, or <code>C6 E6 G6</code></td>
+      <td>strike those notes</td>
+      </tr>
+      <tr>
+      <td><code>hum</code></td>
+      <td>hum a tune, the bird plays it back</td>
+      </tr>
+      <tr>
+      <td><code>listen</code></td>
+      <td>say "sing for me", hum, it plays it back</td>
+      </tr>
+      <tr>
+      <td><code>glide 2</code></td>
+      <td>glissando across a side</td>
+      </tr>
+      <tr>
+      <td><code>range C6 A6</code></td>
+      <td>every key in between</td>
+      </tr>
+      <tr>
+      <td><code>center</code> / <code>hold</code> / <code>release</code></td>
+      <td>every motor to 90° / held stiff / slack again</td>
+      </tr>
+      </tbody>
+      </table>
+      <ul>
+      <li>The live status window (current note, which side, both arms, the melody)</li>
+      </ul>
+      <figure>
+              <img src="/blog/warble/status-window.jpg" alt="The live status window mid-melody" loading="lazy" />
+              <figcaption>The live status window (mid "Ode to Joy")</figcaption>
+            </figure>
+
+      <h3>Calibration (an added step)</h3>
+      <p>Even though we calibrated initially, we faced a number of issues toward the end of development that we hadn't expected. Namely:</p>
+      <ul>
+      <li>Bolting down the motor mount threw every angle off a little from when we were testing by quite literally holding down the base where we "thought" the origin was (we had to do this, as we weren't sure if the CMEM we had was going to be the final one or not)</li>
+      <li>With the help of the code in <code>calibrate.py</code>, we were able to have each arm move from key to key. For each note (which rendered on the terminal), we were able to press Enter on each approximate centre (the angles were then stored automatically within the ESP32's flash from the Pi).</li>
+      </ul>
+      <h3>Problems we encountered during the process</h3>
+      <ol>
+      <li>For some reason, whenever a servo was holding a position, it buzzed and jostled nonstop. To fix this, we made every servo get absolutely no signal between notes (instead of constant calls at our predefined 90 degree angle)</li>
+      <li>Calibrating by eye from the side was off by parallax and drifted across side 2; using our custom <code>calibrate.py</code> script and tapping each key fixed it!</li>
+      <li>Long melodies sent as one line got cut off on the board (Ode to Joy played 45 of 91 notes) due to some minor technical debt we had from when we were prototyping</li>
+      <li>Wiring and GPIO mix-ups between the two sides (many, many times!)</li>
+      <li>Finding the Pi on Yale's network (and briefly using Emir's Pi by mistake instead of what we thought was mine, meaning the IP wasn't logging to the proper repo and we spent close to 30 minutes trying to find it in the wrong place!).</li>
+      </ol>
+      <h3>Ideas for improvement</h3>
+      <ol>
+      <li>
+      <p>Were we to continue furthering this project, I would focus on better internal slots for electronics instead of needing to rely on velcro (we designed the enclosure for adequate space and had the electronics in mind, but we didn't design fastener slots, etc)</p>
+      </li>
+      <li>
+      <p>We need proper wood screws for the Central Motor Enclosure Module (CMEM) that are appropriate for the depth of the base plate</p>
+      </li>
+      <li>
+      <p>The origin is not engraved on the base plate, which made placing the CMEM difficult in a way that ensures symmetric radial coverage</p>
+      </li>
+      </ol>
+      <h3>Claude Code: Assistance acknowledgement</h3>
+      <p>In accordance with what's allowed, we used Claude Code (Opus 5.5) for helper functions, debugging, and improving the system through live visualizers, etc.. All CAD was done by us (except the face engraving), as well as all system design. All commits are also our own (as well as all documentation, writing, and ideas).</p>
+      <h3>Resources</h3>
+      <ul>
+      <li>de Cheveigné and Kawahara, <a href="https://doi.org/10.1121/1.1458024" target="_blank" rel="noopener">YIN, a fundamental frequency estimator for speech and music</a> (2002)</li>
+      <li><a href="https://numpy.org/" target="_blank" rel="noopener">numpy</a>, <a href="https://python-sounddevice.readthedocs.io/" target="_blank" rel="noopener">sounddevice</a>, <a href="https://pyserial.readthedocs.io/" target="_blank" rel="noopener">pyserial</a></li>
+      <li><a href="https://alphacephei.com/vosk/" target="_blank" rel="noopener">Vosk</a> (offline speech recognition for the wake phrase)</li>
+      <li><a href="https://github.com/espressif/arduino-esp32" target="_blank" rel="noopener">Arduino core for the ESP32</a>, <a href="https://docs.espressif.com/projects/esptool/" target="_blank" rel="noopener">esptool</a></li>
+      <li><a href="https://shapely.readthedocs.io/" target="_blank" rel="noopener">shapely</a> (CAD geometry), <a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a> (3D viewer)</li>
+      <li><a href="https://fonts.google.com/specimen/Fraunces" target="_blank" rel="noopener">Fraunces</a> and <a href="https://fonts.google.com/specimen/DM+Sans" target="_blank" rel="noopener">DM Sans</a> (banner)</li>
+      </ul>
+      <p>Made with 💙 by <strong><a href="https://filippofonseca.com" target="_blank" rel="noopener">Filippo Fonseca</a></strong> + <strong>Emir Ahmed</strong> for CPSC 3340 Module 4.</p>
+      <p class="more">
+        The code, CAD and laser-cut files are on <a href="https://github.com/EmirataG/warble" target="_blank" rel="noopener">GitHub</a>.
+      </p>
+
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

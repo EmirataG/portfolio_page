@@ -161,6 +161,42 @@ h1 a {
   padding-left: 1.25rem;
 }
 
+.post > ul,
+.post > table {
+  margin-top: 1rem;
+}
+
+.post table {
+  border-collapse: collapse;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+
+.post th,
+.post td {
+  padding: 0.25rem 0.75rem 0.25rem 0;
+  border-bottom: 1px solid;
+  text-align: left;
+  vertical-align: top;
+}
+
+figure.pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+figure.pair img {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+figure.pair figcaption {
+  flex-basis: 100%;
+}
+
 figure {
   margin: 1.5rem 0 0;
 }

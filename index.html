@@ -239,6 +239,33 @@
         <h2>Hardware</h2>
 
         <article>
+          <h3><a href="https://github.com/EmirataG/warble" target="_blank" rel="noopener">Warble</a></h3>
+          <p class="meta">Kinetic sculpture that sings your hum back · with Filippo Fonseca · November 2026</p>
+          <p>
+            A laser-cut wooden Mama Bird listens to the room through a hidden microphone. Her chicks, two servo arms
+            under her skirt, play a 27-key xylophone we rebuilt in a circle. Say "sing for me", hum a tune, and she
+            plays it back; every two minutes she also turns the last 15 seconds of the room into music.
+          </p>
+          <ul>
+            <li>
+              A Raspberry Pi 5 turns a hum into notes with plain numpy: YIN pitch tracking every 10 ms, then a
+              note finder that splits phrases, merges slides and fits the tune onto the 27 keys. My improvements to
+              the note finder (bridging brief dropouts, smoothing edges, keeping short notes) made the final version.
+            </li>
+            <li>
+              An ESP32-S3 drives four servos: two bases aim each arm along one circle of keys, two arms strike,
+              with pre-aiming so both sides can play at once. Per-key angles are calibrated by hand and stored in
+              the ESP32's flash.
+            </li>
+            <li>Offline wake phrase with Vosk; designed in Onshape and cut from birch plywood; runs as a boot service.</li>
+          </ul>
+          <p>
+            <a href="blog/warble.html">Read the blog post</a> ·
+            <a href="https://youtu.be/ykI42xU0CtA" target="_blank" rel="noopener">Watch the demo</a>
+          </p>
+        </article>
+
+        <article>
           <h3><a href="https://github.com/EmirataG/gravity-pulls" target="_blank" rel="noopener">Gravity Pulls</a></h3>
           <p class="meta">A weighted ball that composes a piano piece from how it rolls · November 2026</p>
           <p>
